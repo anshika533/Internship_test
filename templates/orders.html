@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Orders</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    form.filter-form {
+      margin-bottom: 20px;
+      background: #fff;
+      padding: 15px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      border-radius: 6px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    form.filter-form label {
+      font-weight: bold;
+    }
+
+    form.filter-form select,
+    form.filter-form input[type="date"] {
+      padding: 6px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    form.filter-form button {
+      padding: 7px 14px;
+      background-color: #2980b9;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    form.filter-form button:hover {
+      background-color: #1f6391;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #2980b9;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:hover {
+      background-color: #f1faff;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Order List</h1>
+
+  <form method="get" class="filter-form">
+    <label for="product">Product:</label>
+    <select name="product" id="product">
+      <option value="">All</option>
+      {% for p in products %}
+        <option value="{{ p.id }}" {% if p.id|stringformat:"s" == selected_product %}selected{% endif %}>{{ p.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="start_date">Start Date:</label>
+    <input type="date" name="start_date" id="start_date" value="{{ start_date|default:'' }}">
+
+    <label for="end_date">End Date:</label>
+    <input type="date" name="end_date" id="end_date" value="{{ end_date|default:'' }}">
+
+    <button type="submit">Filter</button>
+  </form>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Order No</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Order Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>{{ order.order_no }}</td>
+        <td>{{ order.product.name }}</td>
+        <td>{{ order.quantity }}</td>
+        <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" style="text-align:center;">No orders found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
